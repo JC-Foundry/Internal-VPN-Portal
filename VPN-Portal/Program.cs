@@ -1,4 +1,5 @@
 using Hangfire;
+using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using VPN_Portal.Areas.Admin.Services;
@@ -13,6 +14,23 @@ using VPN_Portal.Services.Config;
 using VPN_Portal.Services.DNS;
 
 var builder = WebApplication.CreateBuilder(args);
+
+// Docker secrets
+if (Directory.Exists("/run/secrets"))
+    builder.Configuration.AddKeyPerFile("/run/secrets", optional: false);
+
+// Persistent Data Protection keys
+var dataProtectionPath =
+    builder.Configuration["DataProtection:KeyPath"];
+
+if (!string.IsNullOrWhiteSpace(dataProtectionPath))
+{
+    builder.Services
+        .AddDataProtection()
+        .PersistKeysToFileSystem(
+            new DirectoryInfo(dataProtectionPath))
+        .SetApplicationName("VPN-Portal");
+}
 
 // Add services to the container.
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection") ??
@@ -72,7 +90,7 @@ builder.Services.AddRazorPages();
 
 // Add Syncfusion services
 var syncfusionLicenseKey = builder.Configuration.GetSection("SYNCFUSION-KEY").Value;
-Syncfusion.Licensing.SyncfusionLicenseProvider.RegisterLicense(syncfusionLicenseKey);;
+Syncfusion.Licensing.SyncfusionLicenseProvider.RegisterLicense(syncfusionLicenseKey);
 
 var app = builder.Build();
 

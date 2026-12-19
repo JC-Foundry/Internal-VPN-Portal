@@ -1,5 +1,54 @@
-bin/
-obj/
-/packages/
+# .NET
+[Bb]in/
+[Oo]bj/
+packages/
+publish/
+artifacts/
+
+# IDE
+.idea/
+.vs/
+.run/
+*.user
+*.suo
+*.DotSettings.user
 riderModule.iml
-/_ReSharper.Caches/
+_ReSharper.Caches/
+
+# Local configuration
+.env
+.env.*
+appsettings.Local.json
+secrets.json
+
+# Certificates and private keys
+*.pem
+*.key
+*.pfx
+*.p12
+*.csr
+
+# Runtime storage
+/Device-Configs/
+/Keys/
+/Security/
+/storage/
+/secrets/
+/certificates/
+
+/VPN-Portal/Device-Configs/
+/VPN-Portal/Keys/
+/VPN-Portal/storage/
+/VPN-Portal/secrets/
+/VPN-Portal/certificates/
+
+# VPN configuration exports
+*.conf
+
+# Logs
+*.log
+logs/
+
+# Operating systems
+.DS_Store
+Thumbs.db
