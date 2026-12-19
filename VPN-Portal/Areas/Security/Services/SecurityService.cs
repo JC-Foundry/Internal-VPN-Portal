@@ -1,11 +1,9 @@
 using Microsoft.AspNetCore.Identity;
-using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.EntityFrameworkCore;
 using VPN_Portal.Authentication;
 using VPN_Portal.Data;
 using VPN_Portal.Models;
 using VPN_Portal.Models.Security;
-using VPN_Portal.Services;
 
 namespace VPN_Portal.Areas.Security.Services;
 
