@@ -271,7 +271,7 @@ jobs:
 
           [[ "$REF" =~ ^ghcr\.io/jc-foundry/internal-vpn-portal@sha256:[0-9a-f]{64}$ ]]
 
-          file=applications/internal-vpn-portal/compose.yaml
+          file=applications/jc-foundry/internal-vpn-portal/compose.yaml
 
           test -f "$file"
           test "$(grep -c '^    image: ' "$file")" = 1
